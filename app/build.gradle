@@ -1,0 +1,12 @@
+plugins { id 'com.android.application' }
+android {
+    namespace "com.native.generated"
+    compileSdk 34
+    defaultConfig {
+        applicationId "com.native.generated"
+        minSdk 24
+        targetSdk 34
+        externalNativeBuild { cmake { cppFlags "-std=c++17" } }
+    }
+    externalNativeBuild { cmake { path "src/main/cpp/CMakeLists.txt" } }
+}

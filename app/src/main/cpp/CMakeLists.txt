@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.22.1)
+project(NativeApp)
+add_library(native-lib SHARED entry_point.cpp logic.cpp renderer.cpp)
+find_library(log-lib log)
+find_library(gles-lib GLESv3)
+target_link_libraries(native-lib ${log-lib} ${gles-lib})
